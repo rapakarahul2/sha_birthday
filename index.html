@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise For Sirisha ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            background: #fff5f8;
+        }
+
+        .screen {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            padding: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #e91e63;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 10px;
+        }
+
+        .yes {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .no {
+            background: #f44336;
+            color: white;
+            position: absolute;
+        }
+
+        .next {
+            background: #e91e63;
+            color: white;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 220px;
+            height: 150px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: 1s;
+        }
+
+        .card.flip .inner {
+            transform: rotateY(180deg);
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+        }
+
+        .front {
+            background: white;
+        }
+
+        .back {
+            background: #ffe4ec;
+            transform: rotateY(180deg);
+        }
+
+        #cake {
+            font-size: 120px;
+            cursor: pointer;
+        }
+
+        .dark {
+            background: #07142f;
+            color: white;
+        }
+
+        #final {
+            background: linear-gradient(135deg, #ff9eb5, #ffd8e6);
+        }
+
+        .gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .placeholder {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            animation: float 5s linear forwards;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-700px);
+                opacity: 0;
+            }
+        }
+
+        .balloon {
+            position: fixed;
+            font-size: 40px;
+            bottom: -50px;
+            animation: fly 6s linear forwards;
+        }
+
+        @keyframes fly {
+            to {
+                transform: translateY(-120vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1 -->
+    <div class="screen active" id="s1">
+        <h1>Will you be my friend for this year also? ❤️</h1>
+
+        <div>
+            <button class="yes" onclick="show('s2')">Yes 😊</button>
+            <button class="no" id="noBtn">No 😅</button>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="screen" id="s2">
+        <h1>Preparing Something Special...</h1>
+        <p>For Sirisha ❤️</p>
+
+        <br>
+        <button class="next" onclick="show('s3')">Continue</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="screen" id="s3">
+
+        <h1>Dear Sirisha 💖</h1>
+
+        <p style="max-width:700px;line-height:1.8">
+            Happy Birthday! 🎂
+
+            Thank you for being such an amazing friend.
+
+            May your life be filled with happiness,
+            success, peace and beautiful memories.
+
+            I am grateful for the friendship we share.
+
+            Have a wonderful birthday and an amazing year ahead.
+
+            ❤️ Rahul
+        </p>
+
+        <br>
+        <button class="next" onclick="show('s4')">Next</button>
+
+    </div>
+
+    <!-- 4 -->
+    <div class="screen" id="s4">
+
+        <h1>Flip These Birthday Wishes 🎁</h1>
+
+        <div class="card-container">
+
+            <div class="card" onclick="flip(this)">
+                <div class="inner">
+                    <div class="front">Friendship</div>
+                    <div class="back">May our friendship always stay strong ❤️</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="flip(this)">
+                <div class="inner">
+                    <div class="front">Smile</div>
+                    <div class="back">Keep smiling because you light up lives ✨</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="flip(this)">
+                <div class="inner">
+                    <div class="front">Wish</div>
+                    <div class="back">May all your dreams come true 🎉</div>
+                </div>
+            </div>
+
+        </div>
+
+        <br>
+
+        <button class="next" onclick="show('s5')">Next</button>
+
+    </div>
+
+    <!-- 5 -->
+    <div class="screen" id="s5">
+        <h1>Make A Wish ✨</h1>
+
+        <p>Close your eyes and make a wish</p>
+
+        <br>
+
+        <button class="next" onclick="show('s6')">
+            I Made My Wish
+        </button>
+
+    </div>
+
+    <!-- 6 -->
+    <div class="screen" id="s6">
+
+        <h1>Cut The Cake 🎂</h1>
+
+        <div id="cake" onclick="cutCake()">
+            🎂
+        </div>
+
+        <p id="cakeText">
+            Tap the cake
+        </p>
+
+    </div>
+
+    <!-- 7 -->
+    <div class="screen" id="s7">
+
+        <h1>Fly The Balloons 🎈</h1>
+
+        <button class="next" onclick="balloons()">
+            Release Balloons
+        </button>
+
+        <br>
+
+        <button class="next" onclick="show('s8')">
+            Next
+        </button>
+
+    </div>
+
+    <!-- 8 -->
+    <div class="screen dark" id="s8">
+
+        <h1>Ready For Final Surprise?</h1>
+
+        <button class="next" onclick="show('final')">
+            Lights On ✨
+        </button>
+
+    </div>
+
+    <!-- 9 -->
+    <div class="screen" id="final">
+
+        <h1>🎉 HAPPY BIRTHDAY SIRISHA 🎉</h1>
+
+        <h2>
+            You are the element of the array of my life at 0th index ❤️
+        </h2>
+
+        <br>
+
+        <p>
+            Thank you for being an important part of my life.
+            May your birthday be filled with joy,
+            laughter and unforgettable memories.
+        </p>
+
+        <div class="gallery">
+
+            <div class="gallery">
+                <img src="WhatsApp Image 2026-06-18 at 23.39.39 (1).jpeg" alt="Photo 1"
+                    style="width:120px;height:120px;object-fit:cover;border-radius:15px;">
+                <img src="WhatsApp Image 2026-06-18 at 23.39.39.jpeg" alt="Photo 2"
+                    style="width:120px;height:120px;object-fit:cover;border-radius:15px;">
+                <img src="WhatsApp Image 2026-06-18 at 23.39.38.jpeg" alt="Photo 3"
+                    style="width:120px;height:120px;object-fit:cover;border-radius:15px;">
+            </div>
+
+        </div>
+
+    </div>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+
+        const noBtn = document.getElementById('noBtn');
+
+        noBtn.addEventListener('mouseover', () => {
+
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 100);
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+        });
+
+        function show(id) {
+
+            document.querySelectorAll('.screen')
+                .forEach(s => s.classList.remove('active'));
+
+            document.getElementById(id)
+                .classList.add('active');
+
+            if (id === "final") {
+                startCelebration();
+            }
+
+        }
+
+        function flip(card) {
+            card.classList.toggle('flip');
+        }
+
+        function cutCake() {
+
+            document.getElementById('cake').innerHTML = '🍰';
+
+            document.getElementById('cakeText')
+                .innerHTML = 'Cake Cut Successfully 🎉';
+
+            setTimeout(() => {
+                show('s7');
+            }, 1500);
+
+        }
+
+        function balloons() {
+
+            for (let i = 0; i < 25; i++) {
+
+                let b = document.createElement('div');
+
+                b.className = 'balloon';
+                b.innerHTML = '🎈';
+
+                b.style.left = Math.random() * 100 + 'vw';
+
+                document.body.appendChild(b);
+
+                setTimeout(() => {
+                    b.remove();
+                }, 6000);
+
+            }
+
+        }
+
+        function startCelebration() {
+
+            let music = document.getElementById('music');
+
+            music.play().catch(() => { });
+
+            setInterval(() => {
+
+                let heart = document.createElement('div');
+
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '0';
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+
+            }, 300);
+
+        }
+    </script>
+
+</body>
+
+</html>
